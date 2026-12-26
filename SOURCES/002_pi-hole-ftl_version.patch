@@ -6,7 +6,7 @@ diff -uNr FTL-6.7.orig/src/version.c.in FTL-6.7/src/version.c.in
  const char * __attribute__ ((const)) git_version(void)
  {
 -	return "@GIT_VERSION@";
-+	return "v6.7";
++	return "v6.9.1";
  }
  
  const char * __attribute__ ((const)) git_date(void)
@@ -22,13 +22,13 @@ diff -uNr FTL-6.7.orig/src/version.c.in FTL-6.7/src/version.c.in
  const char * __attribute__ ((const)) git_tag(void)
  {
 -	return "@GIT_TAG@";
-+	return "v6.7";
++	return "v6.9.1";
  }
  
  const char * __attribute__ ((const)) git_hash(void)
  {
 -	return "@GIT_HASH@";
-+	return "fa65a88";
++	return "c7990ff1";
  }
  
  const char * __attribute__ ((const)) ftl_arch(void)

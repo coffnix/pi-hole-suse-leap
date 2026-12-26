@@ -1,10 +1,10 @@
 diff -uNr FTL.orig/src/webserver/x509.c FTL/src/webserver/x509.c
 --- FTL.orig/src/webserver/x509.c	2026-02-06 12:43:01.268181244 +0100
 +++ FTL/src/webserver/x509.c	2026-02-06 12:49:23.779506246 +0100
-@@ -22,6 +22,13 @@
- # endif
+@@ -19,6 +19,13 @@
  # include <mbedtls/x509_crt.h>
  # include <mbedtls/pk.h>
+ # include <mbedtls/oid.h>
 +#if MBEDTLS_VERSION_NUMBER >= 0x04000000
 +# include <mbedtls/private/entropy.h>
 +# include <mbedtls/private/ctr_drbg.h>

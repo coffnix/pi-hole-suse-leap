@@ -16,7 +16,7 @@
 #
 
 Name:           pi-hole
-Version:        6.4.3
+Version:        6.7
 Release:        1.1
 Summary:        A black hole for Internet advertisements
 License:        EUPL-1.1
@@ -188,7 +188,6 @@ install -Dm0644 %{S:8} %{buildroot}%{_sysconfdir}/pihole/dns-servers.conf
 
 %files
 %defattr(-,root,root,-)
-%doc CONTRIBUTING.md
 %license LICENSE
 %attr(0775, pihole, pihole) %dir %{_sysconfdir}/pihole
 %config(noreplace) %attr(0664, pihole, pihole) %{_sysconfdir}/pihole/adlists.list

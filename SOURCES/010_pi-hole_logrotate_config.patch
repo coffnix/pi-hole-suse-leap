@@ -1,7 +1,7 @@
 diff -uNr pi-hole.orig/advanced/Templates/logrotate pi-hole/advanced/Templates/logrotate
 --- pi-hole.orig/advanced/Templates/logrotate
 +++ pi-hole/advanced/Templates/logrotate
-@@ -1,14 +1,14 @@
+@@ -1,31 +1,30 @@
  /var/log/pihole/pihole.log {
 -    # su #
 +    su root pihole
@@ -13,29 +13,15 @@ diff -uNr pi-hole.orig/advanced/Templates/logrotate pi-hole/advanced/Templates/l
 -    delaycompress
      notifempty
      nomail
+-    nodateext
 +    dateext
      postrotate
-         kill -USR2 $(cat /run/pihole-FTL.pid 2>/dev/null) 2>/dev/null || true
+         . /opt/pihole/utils.sh; pid="$(getFTLPID)"; [ "${pid}" -gt 0 ] && kill -USR2 "${pid}" 2>/dev/null || true
      endscript
  }
-
- # FTL.log and webserver.log are opened and closed for each line, therefore no postrotate is needed
--/var/log/pihole/FTL.log {
--    # su #
--    weekly
-+/var/log/pihole/FTL.log /var/log/pihole/pihole-FTL.log {
-+    su root pihole
-+    daily
-     create 640 pihole pihole
--    rotate 3
-+    rotate 31
-     compress
--    delaycompress
-     notifempty
-     nomail
-+    dateext
- }
-
+ 
+ /var/log/pihole/FTL.log
++/var/log/pihole/pihole-FTL.log
  /var/log/pihole/webserver.log {
 -    # su #
 -    weekly
@@ -48,5 +34,10 @@ diff -uNr pi-hole.orig/advanced/Templates/logrotate pi-hole/advanced/Templates/l
 -    delaycompress
      notifempty
      nomail
+-    nodateext
 +    dateext
+     sharedscripts
+     postrotate
+         . /opt/pihole/utils.sh; pid="$(getFTLPID)"; [ "${pid}" -gt 0 ] && kill -USR2 "${pid}" 2>/dev/null || true
+     endscript
  }

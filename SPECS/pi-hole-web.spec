@@ -16,7 +16,7 @@
 #
 %define         web_files_location     /srv/www/htdocs/
 Name:           pi-hole-web
-Version:        6.6
+Version:        6.6.2
 Release:        1.1
 Summary:        Pi-hole dashboard for stats and more
 License:        EUPL-1.2
